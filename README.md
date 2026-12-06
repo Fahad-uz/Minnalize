@@ -1,5 +1,19 @@
 # Minnalize
 
+**At a glance:** A team-built Windows malware triage prototype combining byte-to-image CNN analysis, PE inspection and signature metadata in an Electron desktop interface. Its output is a triage signal, not proof that a file is safe or malicious. See [project screenshots](progress/).
+
+**Try the interface on Windows** after installing Python and Node.js:
+
+```powershell
+git clone https://github.com/Fahad-uz/Minnalize.git
+cd Minnalize
+python -m pip install torch torchvision numpy pillow pefile
+npm install
+npm start
+```
+
+Use a known benign test file for evaluation. Do not execute unknown files. These setup commands are based on the checked-in dependencies and have not been verified on a Windows machine.
+
 Minnalize is a malware triage tool that prioritizes **computer vision** for binary classification. By converting executable binaries into grayscale images, it identifies malicious structural patterns using a fine-tuned **Convolutional Neural Network (CNN)**. This visual approach is augmented by traditional static PE header analysis and Authenticode signature verification.
 
 The project treats binaries as spatial data, preserving byte-sequence correlations to make malicious fingerprints visible to deep learning models that traditional static analysis might miss.
